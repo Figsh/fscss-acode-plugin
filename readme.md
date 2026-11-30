@@ -1,106 +1,65 @@
 # FSCSS Support for Acode
 
-Syntax highlighting and snippets for **FSCSS** (Figured Shorthand Cascading Style Sheets) in Acode.
+Syntax highlighting, autocomplete, snippets, checks and definitions for **FSCSS** (Figured Shorthand Cascading Style Sheets) in Acode.
 
 ---
 
 ## Installation
 
-1. Download `fscss-acode-plugin.zip` from the [Releases](https://github.com/Figsh/fscss-acode-plugin/releases) page.
-2. Open **Acode** and go to **Settings → Plugins** (or the **Extensions** tab).
-3. Tap **`+` → LOCAL**, select `fscss-acode-plugin.zip`, and wait for installation to finish.
-4. Open any `.fscss` or `.xfscss` file—highlighting activates automatically (or select **FSCSS** from the syntax mode selector).
-
+1. Download `fscss-acode-plugin.zip` from the [Releases](https://github.com/Figsh/fscss-acode-plugin/releases) page (use the attached asset, **not** "Source code").
+2. Open **Acode** → **Settings → Plugins**.
+3. Tap **`+` → LOCAL**, select the zip, and wait for installation to finish.
+4. Open any `.fscss` or `.xfscss` file. Highlighting activates automatically (or pick **FSCSS** from the syntax mode selector).
 
 ---
 
 ## Features
 
-### Syntax Highlighting
+### Syntax highlighting
+`@define`, `pattern`, `@fun`, `@obj`, `@import`, `@use`, `@match`, `@arr`, `@event`, `@random`, `@ext`, built-in functions, `$variables`, `--custom-props`, `%2(...)` helpers and array methods.
 
-**FSCSS-aware highlighting for `.fscss` and `.xfscss` files**, including:
+### Autocomplete (v1.1+)
+Suggestions appear as you type (turn on **Live autocompletion** in Acode's editor settings, or trigger them manually). They include:
 
-- `@define`, `pattern`, `@fun`, `@obj`
-- `@import`, `@use`, `@match`
-- `@arr`, `@event`, `@random`, `@ext`
-- Built-in functions (`exec()`, `num()`, `rpt()`, `copy()`, `count()`, `inline()`, and more)
-- Variables (`$color`, `$color!`), CSS custom properties (`--custom-props`), and shorthand helpers (`%2(...)`)
-- Method helpers (`.randint`, `.list`, `.join`, `.length`, `.reverse`, and more)
-- Backtick blocks with nested FSCSS highlighting
+- `@` at-rules with signatures and short descriptions
+- Calls to `@define` blocks written in the current file, with parameter placeholders
+- Names after `@arr.`, `@fun.` and `@event.` taken from the current file
+- Array methods after `@arr.name!.`
+- `$variables` declared in the file and `str()` labels
+- Built-in functions: `num`, `count`, `length`, `copy`, `rpt`, `exec`, `inline`, `pattern`, `mx`, `mxs`, `ratio-fit`
+- 1.2.5+ property shorthands (`px`, `stack`, `rounded`, `bg`, …) with their expansions
+- CSS colors and common values
 
-> Works alongside standard CSS without conflicts.
+### Snippets
+Type a trigger and pick it from the suggestion list. Tab stops are supported.
 
----
+| Trigger | Inserts |
+| --- | --- |
+| `def` / `defb` / `defc` | `@define` (property / backtick block) / call a define |
+| `fun` / `funu` / `obj` / `use` | `@fun`, `@fun.name.prop.value`, `@obj`, `@use()` |
+| `imp` `impm` `impa` `impw` `impr` | `@import` variants (single, multi, alias, `*`, URL) |
+| `var` / `varu` / `str` / `stru` | variable, `$name!`, `str()`, str label |
+| `arr` `arrl` `arri` `arrr` `arrri` `ajon` `arls` | array declare, loop, item, random, join, list |
+| `rand` / `randa` | `@random` (list / array) |
+| `num` `cou` `rpt` `cpy` `ext` | utility functions |
+| `even` / `evu` | `@event` / call an event |
+| `key` / `keym` / `attr` | compact `@keyframes`, attribute selector |
+| `pat` / `pct` / `vend` | `pattern()`, `%n(...)`, vendor prefixes |
+| `exe` / `exew` | `exec(_log)` / `exec(_warn)` |
 
-## Snippets Reference
+### Checks
+Underlines appear in the editor for:
 
-### Core
+- Unclosed backticks, brackets and braces
+- `@define` parameters read without `@use(param)`
+- Undefined `@arr.name`, `@fun.name`, `@event.name`, `$var!` and `@define` calls (skipped when the file uses `@import`)
+- Unknown or chained array methods
+- Empty `@import()` / `@arr`
 
-Trigger | Description
---- | ---
-`def` | Create `@define` function
-`defc` | Call defined function
-`fun` | Create `@fun` block
-`obj` | Create `@obj` style object
-`use` | Use selector inside define
+Open the command palette and run **FSCSS: Check current file** for a list with line numbers.
 
-### Imports
-
-Trigger | Description
---- | ---
-`imp` | Import module
-`impm` | Multi import
-`impa` | Alias import
-`impw` | Import all (`*`)
-`impr` | Import from URL
-
-### Variables & Strings
-
-Trigger | Description
---- | ---
-`var` | Declare variable
-`varu` | Use variable
-`str` | Create string prompt
-`stru` | Use string variable
-
-### Arrays & Randomization
-
-Trigger | Description
---- | ---
-`arr` | Create array
-`arrl` | Loop through array
-`arrr` | Random per element
-`arrri` | Global random
-`ajon` | Join array
-`arls` | Output list
-`rand` | Inline random
-`randa` | Random from array
-
-### Utilities & Logic
-
-Trigger | Description
---- | ---
-`num` | Math evaluation
-`cou` | Number range
-`rpt` | Repeat values
-`cpy` | Copy value
-`ext` | Extract string
-`even` | Conditional logic (`@event`)
-
-### Animation & Selectors
-
-Trigger | Description
---- | ---
-`key` | Keyframes (single selector)
-`keym` | Keyframes (multi selector)
-`attr` | Attribute selector
-
-### Debugging
-
-Trigger | Description
---- | ---
-`exe` | Console log
-`exew` | Console warn
+### Definitions
+Long-press / hover a symbol to see its signature and description, or run **FSCSS: Help for symbol at cursor**. Symbols defined in your file (`@define`, variables, `str()` blocks) show their own definition.
 
 ---
 
@@ -117,10 +76,9 @@ Trigger | Description
 
 @center(.box)
 ```
-Usage
- * Install FSCSS Support in Acode.
- * Open or create any .fscss or .xfscss file—highlighting activates automatically.
- * You can also select FSCSS manually from the editor's syntax mode menu.
-Links
- * Website: https://fscss.devtem.org
- * VS Code Extension repo: https://github.com/Figsh/fscss-vscode-extension
+
+## Links
+- Website: https://fscss.devtem.org
+- Docs: https://fscss.devtem.org/docs
+- VS Code extension: https://github.com/Figsh/fscss-vscode-extension
+
