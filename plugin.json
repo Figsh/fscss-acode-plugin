@@ -2,14 +2,14 @@
   "id": "dev.figsh.fscss",
   "name": "FSCSS Support",
   "main": "main.js",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "readme": "readme.md",
   "icon": "icon.png",
   "files": [],
   "minVersionCode": 290,
   "price": 0,
   "license": "MIT",
-  "keywords": ["fscss", "xfscss", "css", "preprocessor", "syntax", "figsh"],
+  "keywords": ["fscss", "xfscss", "css", "preprocessor", "syntax", "snippets", "autocomplete", "lint", "figsh"],
   "repository": "https://github.com/Figsh/fscss-acode-plugin",
   "homepage": "https://fscss.devtem.org",
   "author": {
@@ -17,3 +17,4 @@
     "github": "Figsh"
   }
 }
+
