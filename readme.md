@@ -15,6 +15,9 @@ Syntax highlighting, autocomplete, snippets, checks and definitions for **FSCSS*
 
 ## Features
 
+### File icon
+`.fscss` and `.xfscss` files get the FSCSS icon in the file browser and editor tabs.
+
 ### Syntax highlighting
 `@define`, `pattern`, `@fun`, `@obj`, `@import`, `@use`, `@match`, `@arr`, `@event`, `@random`, `@ext`, built-in functions, `$variables`, `--custom-props`, `%2(...)` helpers and array methods.
 
@@ -81,4 +84,3 @@ Long-press / hover a symbol to see its signature and description, or run **FSCSS
 - Website: https://fscss.devtem.org
 - Docs: https://fscss.devtem.org/docs
 - VS Code extension: https://github.com/Figsh/fscss-vscode-extension
-
