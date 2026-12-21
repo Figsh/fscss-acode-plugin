@@ -15,7 +15,7 @@
       "_error", "from", "as", "to", "default", "export"
     ]),
     builtins: new Set([
-      "cos", "cin", "inline", "exec", "find", "pick", "length", "count",
+      "cos", "cin", "inline", "exec", "find", "hex", "uri", "pick", "length", "count",
       "copy", "str", "re", "store", "join", "prefix", "surround", "unit",
       "block", "num", "rpt", "mx", "mxs", "linear-gradient", "radial-gradient",
       "repeating-linear-gradient", "repeating-radial-gradient",
@@ -25,7 +25,7 @@
       "image-set", "fit-content", "minmax", "repeat", "steps", "cubic-bezier",
       "matrix", "translate", "translateX", "translateY", "translateZ",
       "scale", "scaleX", "scaleY", "scaleZ", "rotate", "rotateX", "rotateY",
-      "rotateZ", "skew", "skewX", "skewY", "perspective"
+      "rotateZ", "skew", "skewX", "skewY", "perspective", "sibling-index", "sibling-count"
     ]),
     methods: new Set([
       "length", "last", "reverse", "first", "list", "indices", "randint",
@@ -319,6 +319,16 @@
       doc: "Prints debugging output to the console at compile time. Produces no CSS.",
       tpl: "exec(${1:_log}, '${2:message}')"
     },
+    hex: {
+      sig: "hex(start - end, count, mode)",
+      doc: "generates 'count' 6-digit hex colors from a numeric range.",
+      tpl: "hex(${1:150} - ${2:100}, ${3:6})"
+    },
+    uri: {
+      sig: "uri(svg)",
+      doc: "converts inline SVG into a safe 'data:image/svg+xml' URI",
+      tpl: "uri(${1:svg})"
+    },
     inline: {
       sig: "inline(`…`)",
       doc: "Removes the outer curly brackets and formats the lines of the given block.",
@@ -423,7 +433,7 @@
   var NO_VALUE = { fill: 1, truncate: 1, "abs-center": 1 };
 
   var NON_CSS_BUILTINS = new Set([
-    "cos", "cin", "inline", "exec", "find", "pick", "length", "count", "copy",
+    "cos", "cin", "inline", "exec", "find", "pick", "length", "count", "copy", "hex", "uri",
     "str", "re", "store", "join", "prefix", "surround", "unit", "block", "num",
     "rpt", "mx", "mxs"
   ]);
